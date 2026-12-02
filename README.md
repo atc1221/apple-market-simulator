@@ -21,9 +21,11 @@ npm start
 
 ## 初期データと価格確認
 
-公開ページで確認できた価格を登録しています。初期収録は iPhone 17 と iPad (A16) 11インチの計34仕様です。過去シリーズや追加機種は、確認済みの価格と公式出典を用意して追加できます。モバイル一番と買取日本は手動登録に対応しています。
+公開ページで確認できた価格を登録しています。初期収録は iPhone 17、iPhone 17e、iPhone Air、iPad (A16) 11インチの計52仕様です。過去シリーズや追加機種は、確認済みの価格と公式出典を用意して追加できます。モバイル一番と買取日本は手動登録に対応しています。
 
 - [Apple公式 iPhone 17](https://www.apple.com/jp/shop/buy-iphone/iphone-17)
+- [Apple公式 iPhone 17e](https://www.apple.com/jp/shop/buy-iphone/iphone-17e)
+- [Apple公式 iPhone Air](https://www.apple.com/jp/shop/buy-iphone/iphone-air)
 - [Apple公式 iPad (A16)](https://www.apple.com/jp/shop/buy-ipad/ipad)
 - [買取BASE 価格表](https://kaitori-base.com/?p=9907)
 - [買取ルデヤ iPhone 17 ブラック](https://kaitori-rudeya.com/product/item/6268)
