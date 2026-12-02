@@ -1,0 +1,10 @@
+{
+  "id": "./", "start_url": "./", "scope": "./",
+  "name": "Apple仕入れ・売却シミュレーター", "short_name": "Apple Market",
+  "lang": "ja", "display": "standalone",
+  "theme_color": "#101321", "background_color": "#101321",
+  "icons": [
+    {"src":"icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"icon-512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
+  ]
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101321">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="stylesheet" href="style.css"><title>Apple仕入れ・売却シミュレーター</title>
+</head>
+<body>
+<aside class="sidebar">
+  <a href="#dashboard" class="brand"><span class="mark">↗</span><span>Apple Market<small>仕入れ・売却シミュレーター</small></span></a>
+  <nav aria-label="メインメニュー">
+    <a href="#dashboard" aria-current="location"><span>▦</span>ダッシュボード</a>
+    <a href="#ranking"><span>≡</span>価格・利益ランキング</a>
+    <a href="#portfolio"><span>◈</span>仕入れ最適化</a>
+    <a href="#history"><span>⌁</span>価格推移</a>
+    <a href="#sources"><span>◎</span>データ管理</a>
+  </nav>
+  <div class="sidebar-foot"><span class="dot"></span> 国内・新品未開封 <b>v2.0</b></div>
+</aside>
+<main id="dashboard">
+  <header class="page-head">
+    <div><div class="eyebrow">MARKET DASHBOARD</div><h1>仕入れ・売却シミュレーター</h1><p>Apple公式価格と買取相場から、仕入れの収益をシミュレーション。</p></div>
+    <button id="refresh" class="button ghost">↻　価格データを再読込</button>
+  </header>
+  <div class="update"><span class="dot"></span><span id="updated">価格データを読み込み中</span><span id="notice" role="status"></span></div>
+  <section class="panel settings" aria-labelledby="settings-heading">
+    <div class="section-title"><span class="tile">⚙</span><h2 id="settings-heading">シミュレーション条件</h2></div>
+    <div class="settings-grid">
+      <div><label for="discount">仕入れ割引率 <output id="discount-value" for="discount">30%</output></label><input id="discount" type="range" min="0" max="50" value="30"><div class="ticks"><span>0%</span><span>25%</span><span>50%</span></div></div>
+      <div><label for="budget">仕入れ予算</label><div class="field"><span>¥</span><input id="budget" type="text" inputmode="numeric" value="1,000,000"><span>円</span></div><small>諸経費を含む総予算</small></div>
+      <div><label for="fees">諸経費 / 台</label><div class="field"><span>¥</span><input id="fees" type="text" inputmode="numeric" value="1,000"><span>円</span></div><small>送料・手数料など</small></div>
+    </div>
+  </section>
+  <section class="metrics" aria-label="最適化の結果">
+    <article class="panel metric"><span class="tile mint">↗</span><div><p>最大見込利益</p><strong id="total-profit">—</strong><small>選択した対象の組み合わせ</small></div></article>
+    <article class="panel metric"><span class="tile violet">%</span><div><p>ポートフォリオ ROI</p><strong id="total-roi">—</strong><small>見込利益 ÷ 総仕入れ原価</small></div></article>
+    <article class="panel metric"><span class="tile blue">▣</span><div><p>仕入れ台数</p><strong id="total-units">—</strong><small id="spent">予算消化額 —</small></div></article>
+  </section>
+  <section class="panel ranking" id="ranking">
+    <div class="panel-head"><div class="section-title"><span class="tile">≡</span><div><h2>価格・利益ランキング</h2><small>機種・容量・カラー別に最高買取価格を比較</small></div></div><button class="button ghost" id="export">↓　CSV出力</button></div>
+    <div class="table-controls">
+      <div class="tabs" aria-label="製品の絞り込み"><button data-family="" aria-pressed="true">すべて</button><button data-family="iPhone" aria-pressed="false">iPhone</button><button data-family="iPad" aria-pressed="false">iPad</button></div>
+      <div class="filters"><input id="search" type="search" aria-label="機種・容量・カラーを検索" placeholder="⌕  機種・カラーを検索"><select id="sort" aria-label="ランキング順"><option value="profit">利益額順</option><option value="roi">ROI順</option></select></div>
+    </div>
+    <div class="table-scroll" tabindex="0" aria-label="ランキング表"><table>
+      <thead><tr><th>機種 / 容量・カラー</th><th>Apple公式価格</th><th>最高買取価格</th><th>損益分岐点 / 台</th><th>見込利益 / 台</th><th>ROI</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="table-foot"><small id="count"></small><div><button id="prev" class="button ghost" aria-label="前のページ">‹</button> <button id="next" class="button ghost" aria-label="次のページ">›</button></div></div>
+  </section>
+  <section class="panel lower" id="portfolio">
+    <div class="section-title"><span class="tile">◈</span><h2>仕入れ最適化</h2></div>
+    <p>予算内で見込利益が最大になる台数配分を計算します。ランキングの絞り込みが反映されます。</p>
+    <label class="check"><input type="checkbox" id="include-stale" checked> 過去の確認価格も計算に含める</label>
+    <div id="plan"></div>
+  </section>
+  <section class="panel lower" id="history">
+    <div class="section-title"><span class="tile">⌁</span><h2>買取価格の推移</h2></div>
+    <div class="filters history-controls"><select id="history-item" aria-label="価格推移の機種"></select><select id="history-source" aria-label="価格推移の業者"></select></div>
+    <div id="chart"></div>
+  </section>
+  <section class="panel lower" id="sources">
+    <div class="panel-head"><div class="section-title"><span class="tile">◎</span><h2>データ管理</h2></div><div class="filters"><label class="button ghost file">↑　CSV取込<input id="import" type="file" accept=".csv,text/csv"></label><button id="edit" class="button primary">＋ 手動価格更新</button></div></div>
+    <p>手動更新とCSV取込はこの端末に保存されます。共有データの更新手順は運用マニュアルをご確認ください。</p>
+    <div id="source-list"></div>
+  </section>
+  <footer>Apple Market Simulator　/　日本円・税込</footer>
+</main>
+<dialog id="editor">
+<form id="editor-form">
+  <div class="panel-head"><h2>手動価格更新</h2><button class="button ghost" type="button" id="close" aria-label="閉じる">×</button></div>
+  <label>登録済み機種<select id="edit-item"><option value="">新しい機種を登録</option></select></label>
+  <div class="editor-grid">
+    <label>シリーズ<select name="family"><option>iPhone</option><option>iPad</option></select></label>
+    <label>機種名<input name="model" required placeholder="例 iPhone 17"></label>
+    <label>容量<input name="capacity" required placeholder="例 256GB"></label>
+    <label>カラー<input name="color" required></label>
+    <label>仕様<input name="variant" required placeholder="例 SIMフリー"></label>
+    <label>価格の取得元<select name="source" id="edit-source"></select></label>
+    <label>価格（円）<input name="price" type="number" min="1" max="99999999" required></label>
+    <label>価格確認日<input name="date" type="date" required></label>
+  </div>
+  <label>公式掲載URL<input name="url" type="url" required></label>
+  <label class="check"><input type="checkbox" required> 機種・仕様・価格を公式掲載元で確認しました。買取価格は国内の新品未開封品です。</label>
+  <p id="editor-error" role="alert"></p><button class="button primary">価格を保存</button>
+</form>
+</dialog>
+<noscript>このアプリの利用にはJavaScriptが必要です。</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

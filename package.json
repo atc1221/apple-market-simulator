@@ -1,0 +1,1 @@
+{"name":"apple-market-jp","private":true,"type":"module","scripts":{"test":"node --check public/app.js && node --check public/sw.js && node --test --test-isolation=none","start":"python3 -m http.server 3000 -d public","update":"node scripts/update.mjs"}}
