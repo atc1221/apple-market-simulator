@@ -1,4 +1,4 @@
-import {calculate, optimize, jst, merge, parseCsv, toCsv, sku, sources, validate} from './core.js'
+import {calculate, optimize, jst, matchesProduct, merge, parseCsv, toCsv, sku, sources, validate} from './core.js'
 
 const $ = document.getElementById.bind(document)
 const esc = value => String(value).replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))
@@ -31,10 +31,10 @@ function render() {
   $('discount-value').value = discount+'%'
   const all = merge(data.rows,local)
   groups = calculate(all,discount,fees ?? 0,data.statuses)
-  const search = $('search').value.normalize('NFKC').toLowerCase().trim()
+  const search = $('search').value
   const sort = $('sort').value
   const active = groups.filter(({product}) => (!family || product.family === family) &&
-    model(product).normalize('NFKC').toLowerCase().includes(search))
+    matchesProduct(product,search))
     .sort((a,b) => (fees === null ? 0 : (b[sort] ?? -Infinity) - (a[sort] ?? -Infinity)) || 0)
   const pages = Math.max(1,Math.ceil(active.length/pageSize))
   page = Math.min(page,pages-1)

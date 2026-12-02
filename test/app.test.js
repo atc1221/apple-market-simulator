@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {calculate, optimize, toCsv, parseCsv, jst, validate} from '../public/core.js'
+import {calculate, optimize, toCsv, parseCsv, jst, validate, matchesProduct} from '../public/core.js'
 import {collect, fetchRows} from '../scripts/update.mjs'
 
 const snapshot = JSON.parse(await readFile(new URL('../public/prices.json',import.meta.url),'utf8'))
@@ -61,4 +61,16 @@ test('rejects used, stale, mismatched or empty feed batches', async () => {
   for (const rows of [[{...latest,condition:'used'}],[{...latest,date:'2025-12-01'}],[{...latest},official],[]]) {
     await assert.rejects(fetchRows('rudeya','https://example.org/feed',async () => response(rows)))
   }
+})
+
+test('iPhone 18 series searches find both models with or without spaces', () => {
+  const expected = ['iPhone 18 Pro','iPhone 18 Pro Max']
+  for (const query of ['iPhone18シリーズ','iPhone 18','ｉＰｈｏｎｅ１８']) {
+    const products = calculate(snapshot.rows,30,1000).filter(({product}) => matchesProduct(product,query))
+    assert.equal(products.length,32)
+    assert.deepEqual([...new Set(products.map(({product}) => product.model))].sort(),expected)
+    assert.ok(products.every(item => item.retail && item.best?.condition === 'sealed'))
+  }
+  assert.equal(snapshot.rows.filter(row => row.source === 'apple' &&
+    matchesProduct(row,'iPhone18 ProMax 512GB シルバー')).length,1)
 })

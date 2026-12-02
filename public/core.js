@@ -9,6 +9,13 @@ export const columns = ['family','model','capacity','color','variant','source','
 export const sku = row => JSON.stringify(columns.slice(0,5).map(key => row[key]))
 export const jst = (date = new Date()) => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(date)
 
+export function matchesProduct(product, query) {
+  const normalize = value => value.normalize('NFKC').toLowerCase()
+  const tokens = normalize(query).replaceAll('シリーズ', '').trim().split(/\s+/).filter(Boolean)
+  const fields = ['model','capacity','color','variant'].map(key => normalize(product[key]).replace(/\s+/g,''))
+  return tokens.every(token => fields.some(field => field.includes(token)))
+}
+
 export function validate(row) {
   for (const key of columns) {
     if (typeof row?.[key] !== 'string' || !row[key].trim() || row[key].length > 1000)

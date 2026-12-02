@@ -1,4 +1,4 @@
-const cacheName = 'apple-market-v2-1'
+const cacheName = 'apple-market-v2-2'
 const files = ['./','./index.html','./style.css','./app.js','./core.js','./prices.json','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 self.addEventListener('install',event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)))
