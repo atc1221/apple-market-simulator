@@ -71,6 +71,6 @@ test('iPhone 18 series searches find both models with or without spaces', () => 
     assert.deepEqual([...new Set(products.map(({product}) => product.model))].sort(),expected)
     assert.ok(products.every(item => item.retail && item.best?.condition === 'sealed'))
   }
-  assert.equal(snapshot.rows.filter(row => row.source === 'apple' &&
-    matchesProduct(row,'iPhone18 ProMax 512GB シルバー')).length,1)
+  assert.equal(calculate(snapshot.rows,30,1000).filter(({product,retail}) => retail &&
+    matchesProduct(product,'iPhone18 ProMax 512GB シルバー')).length,1)
 })
